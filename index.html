@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Touchdown · ניתוח בעיטה</title>
-<meta name="claude:search" content="אפליקציית ניתוח בעיטות לצוות אימון כדורגל, בעברית ומותאמת לאייפד. רשימת שחקנים, דף שחקן עם מגמה, העלאת קליפ, ומסך בעיטה עם נגן וידאו, שלבי בעיטה, השוואה לכל בעיטה אחרת של השחקן, מוקד לתיקון והערות מאמן. עיצוב כהה בצבעי אדום ובורדו, בסגנון כלי ניתוח וידאו מקצועי, עם נתוני דוגמה.">
+<meta name="claude:search" content="אפליקציית ניתוח בעיטות לצוות אימון כדורגל, בעברית ומותאמת לאייפד. רשימת שחקנים, דף שחקן עם מגמה, העלאת קליפ, ומסך בעיטה עם נגן וידאו, שלבי בעיטה, השוואה לכל בעיטה אחרת של השחקן, מוקד לתיקון והערות מאמן. עיצוב בבורדו כהה ואדום, בסגנון כלי ניתוח וידאו מקצועי, עם נתוני דוגמה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700;800&family=Karantina:wght@700&display=swap" rel="stylesheet">
@@ -12,13 +12,13 @@
 /* VOICE a professional club tool: calm, dense, confident, built for a coach sitting 1:1 with a player
    IDEA the club's video-analysis room at night: dark screen, the clip in the middle, club red marking what matters
    PICTURE the kick stage: the clip (or drawn kick) with phase timeline, frame controls and side-by-side compare
-   COLOUR near-black warm ground, claret surfaces, club red accent, white ink; green ready, amber in analysis
+   COLOUR deep burgundy ground with a soft claret glow at the top, claret surfaces, video kept on neutral black, club red accent, white ink; green ready, amber in analysis
    TYPE Rubik 700-800 headings, Heebo body, Karantina for big shirt numbers and figures
    LAYOUT side rail + content on iPad; kick screen stage 60% / feedback 40%; phone: bottom tab bar, everything stacked */
-:root{color-scheme:dark;--bg:#0e0a0b;--panel:#181113;--panel2:#21171a;--line:#34262a;--ink:#f6f1f1;--mute:#b6a7aa;--red:#e1192d;--claret:#6e0f1d;--green:#3ccf7a;--amber:#f2b33d;--grey:#8f8286;--pitch1:#1c4a2f;--pitch2:#143a24}
+:root{color-scheme:dark;--bg:#1a0b10;--panel:#251218;--panel2:#30181f;--line:#47262f;--ink:#f8f1f2;--mute:#c4abb0;--red:#e1192d;--claret:#6e0f1d;--green:#3ccf7a;--amber:#f2b33d;--grey:#8f8286;--pitch1:#1c4a2f;--pitch2:#143a24}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+body{background:radial-gradient(110% 60% at 50% 0%,#4a0d18 0%,#250c12 45%,var(--bg) 100%) fixed var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--red) 70%,transparent);outline-offset:2px}
@@ -27,7 +27,7 @@ h1{font-size:clamp(28px,3.4vw,38px);line-height:1.08;font-weight:800}
 h2{font-size:21px;line-height:1.25;font-weight:700}
 h3{font-size:16px;font-weight:600;color:var(--mute)}
 .shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
-.rail{background:var(--panel);border-inline-end:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.rail{background:color-mix(in srgb,#14070b 80%,transparent);border-inline-end:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
 .logo{display:flex;align-items:center;gap:10px;padding:0 8px 20px;font-family:Rubik;font-weight:800;font-size:21px}
 .logo i{width:34px;height:34px;border-radius:10px;background:var(--red);display:grid;place-items:center}
 .logo small{display:block;font:400 13px Heebo;color:var(--mute)}
@@ -94,9 +94,9 @@ label{display:block;font-weight:500;margin:18px 0 8px}
 .kick{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
 .stagewrap{display:grid;gap:10px}
 .stagewrap.cmp{grid-template-columns:1fr 1fr}
-.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#07150c}
+.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#050505;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 .stage svg,.stage video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
-.full{position:fixed;inset:0;z-index:20;background:var(--bg);padding:14px clamp(12px,2vw,28px);display:flex;flex-direction:column;overflow:auto}
+.full{position:fixed;inset:0;z-index:20;background:#0a0507;padding:14px clamp(12px,2vw,28px);display:flex;flex-direction:column;overflow:auto}
 .full .stagewrap{flex:1;min-height:0}
 .full .stage{aspect-ratio:auto;height:100%;min-height:240px}
 .full .stagewrap.cmp .stage{height:100%}
@@ -135,11 +135,15 @@ select.speed{width:auto;min-height:44px}
 .drop input{border:0;padding:6px 0;min-height:auto;background:none}
 .prog{height:8px;border-radius:8px;background:var(--panel2);overflow:hidden;margin-top:14px;display:none}
 .prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
-.login{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.login .art{background:var(--pitch2);position:relative;overflow:hidden}
-.login .art svg{position:absolute;inset:0;width:100%;height:100%}
-.login .art h1{position:absolute;bottom:clamp(20px,5vw,56px);inset-inline-start:clamp(20px,5vw,56px);font-size:clamp(34px,4.6vw,52px);max-width:9em;text-shadow:0 2px 18px rgba(0,0,0,.5)}
-.login form{align-self:center;justify-self:center;width:min(420px,100% - 32px);padding:32px 0}
+.login{min-height:100%;position:relative;display:grid;place-items:center;padding:40px 16px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#5a0d19 0%,#2a080e 45%,var(--bg) 100%)}
+.login .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lbox{position:relative;width:min(420px,100%);display:grid;gap:22px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.brand i{width:56px;height:56px;border-radius:16px;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 30px rgba(225,25,45,.35)}
+.brand b{font:800 30px Rubik,Heebo,sans-serif;letter-spacing:-.01em}
+.brand span{color:var(--mute);font-size:15px}
+.login form{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.login form label:first-of-type{margin-top:6px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
 .seg button[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--panel))}
@@ -258,14 +262,14 @@ function rail(){
 }
 const V={
 login(){
- return `<div class="login"><div class="art">${scene(0,2,'lg')}<h1>כל בעיטה, הסבר אחד ברור</h1></div>
- <form id="lf"><h2 style="font-size:28px">כניסה</h2><p class="sub">באבטיפוס אין צורך בסיסמה אמיתית.</p>
- <label>נכנס בתור</label><div class="seg">${[['staff','צוות אימון'],['player','שחקן']].map(([r,t])=>`<button type="button" data-r="${r}" aria-pressed="${S.lr===r}">${t}</button>`).join('')}</div>
+ return `<div class="login"><svg class="lines" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"><rect x="40" y="40" width="920" height="620"/><line x1="500" y1="40" x2="500" y2="660"/><circle cx="500" cy="350" r="110"/><circle cx="500" cy="350" r="4" fill="#fff" fill-opacity=".1"/><rect x="40" y="200" width="150" height="300"/><rect x="810" y="200" width="150" height="300"/><rect x="40" y="275" width="55" height="150"/><rect x="905" y="275" width="55" height="150"/></g></svg>
+ <div class="lbox"><div class="brand"><i>${I('ball',30)}</i><b>Touchdown</b><span>ניתוח בעיטות לצוות האימון</span></div>
+ <form id="lf"><label>נכנס בתור</label><div class="seg">${[['staff','צוות אימון'],['player','שחקן']].map(([r,t])=>`<button type="button" data-r="${r}" aria-pressed="${S.lr===r}">${t}</button>`).join('')}</div>
  ${S.lr==='player'?`<label for="lp">שחקן</label><select id="lp">${P.map(p=>`<option value="${p.code}">${p.n} · ${esc(p.name)}</option>`).join('')}</select>`:''}
  <label for="u">שם משתמש</label><input id="u" value="${S.lr==='staff'?'coach.demo':'player.demo'}" autocomplete="off">
  <label for="pw">סיסמה</label><input id="pw" type="password" value="demo1234">
- <button class="btn pri" style="width:100%;margin-top:24px">כניסה</button>
- <p class="note">אבטיפוס · כל השמות, הבעיטות והמדדים הם נתוני דוגמה.</p></form></div>`;
+ <button class="btn pri" style="width:100%;margin-top:24px">כניסה</button></form>
+ <p class="note" style="text-align:center;margin:0">אבטיפוס · אין צורך בסיסמה אמיתית, וכל הנתונים הם דוגמה.</p></div></div>`;
 },
 players(){
  const q=S.q.trim();

@@ -94,14 +94,15 @@ label{display:block;font-weight:500;margin:18px 0 8px}
 .kick{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
 .stagewrap{display:grid;gap:10px}
 .stagewrap.cmp{grid-template-columns:1fr 1fr}
-.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#050505;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#050505;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 .stage svg,.stage video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
 .full{position:fixed;inset:0;z-index:20;background:#0a0507;padding:14px clamp(12px,2vw,28px);display:flex;flex-direction:column;overflow:auto}
 .full .stagewrap{flex:1;min-height:0}
 .full .stage{aspect-ratio:auto;height:100%;min-height:240px}
 .full .stagewrap.cmp .stage{height:100%}
 .fullbar{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:10px}
-.tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 10px;border-radius:8px}
+.zl{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 10px;border-radius:8px;pointer-events:none}
+.tag{z-index:1;position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 10px;border-radius:8px}
 .player{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
 .prow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .prow2 .sp{flex:1}
@@ -196,7 +197,7 @@ P[1].kicks.at(-1).nw=true;P[3].kicks.at(-1).nw=true;P[3].kicks.at(-2).nw=true;
 let saved={};try{saved=JSON.parse(localStorage.getItem('td-v2')||'{}')}catch(e){}
 const notes=saved.notes||{},focusK=saved.focus||{};
 const save=()=>{try{localStorage.setItem('td-v2',JSON.stringify({notes,focus:focusK}))}catch(e){}};
-const S={full:false,cmpId:null,role:null,me:null,view:'login',lr:'staff',p:null,k:null,ang:0,phase:2,playing:false,speed:1,cmp:false,q:'',filter:'all',upFoot:'ימין'};
+const S={z:{s:1,x:0,y:0},full:false,cmpId:null,role:null,me:null,view:'login',lr:'staff',p:null,k:null,ang:0,phase:2,playing:false,speed:1,cmp:false,q:'',filter:'all',upFoot:'ימין'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const dmy=d=>{const[,m,dd]=d.split('-');return +dd+'.'+(+m)};
@@ -214,7 +215,7 @@ const ic={
  fwd:'<path d="M6 6v12l8-6zM17 6v12"/>',bwd:'<path d="M18 6v12l-8-6zM7 6v12"/>',
  ball:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/>'};
 const I=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
-
+ 
 const POSE=[
  {h:[250,205],s:[262,135],kk:[228,250],kf:[205,270],sk:[268,250],sf:[262,300],a1:[225,172],a2:[296,165],b:[400,290],br:12},
  {h:[345,205],s:[352,133],kk:[322,248],kf:[292,252],sk:[360,252],sf:[368,300],a1:[312,176],a2:[396,160],b:[400,290],br:12},
@@ -249,7 +250,7 @@ function scene(ang,ph,id){
 const media=(k,i,ph,thumb)=>{const v=k.vids[i]||k.vids[0];if(v)return `<video src="${v}" ${thumb?'muted':'playsinline'} preload="metadata"></video>`;return scene(thumb?0:i,ph,k.id+(thumb?'t':'')+i)};
 const common=p=>{const c={};p.kicks.filter(k=>k.status==='ready').forEach(k=>c[k.fix]=(c[k.fix]||0)+1);const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?+t[0]:null};
 const shown=p=>{const f=Object.keys(focusK).filter(id=>focusK[id]&&kk(p,id));return f.length?FIX[kk(p,f.at(-1)).fix]:(common(p)!==null?FIX[common(p)]:null)};
-
+ 
 function rail(){
  if(S.role!=='staff')return `<aside class="rail"><div class="logo"><i>${I('ball',20)}</i><span>Touchdown<small>ניתוח בעיטה</small></span></div>
   <button class="nav" data-go="player" aria-current="true">${I('me')}<span>הבעיטות שלי</span></button>
@@ -326,17 +327,17 @@ kick(){
  <input class="sp" type="range" id="scr" min="0" max="${real?1000:3}" value="${real?0:S.phase}" aria-label="ציר זמן">
  <select class="speed" id="spd" aria-label="מהירות">${[1,.5,.25].map(s=>`<option value="${s}" ${S.speed===s?'selected':''}>${s===1?'רגיל':'×'+s}</option>`).join('')}</select></div>
  <div class="phases">${PH.map((t,i)=>`<button data-ph="${i}" aria-pressed="${S.phase===i}">${t}</button>`).join('')}</div>
- <div class="prow2" style="margin-top:10px"><div class="chips">${ANG.map((a,i)=>`<button class="chip" data-a="${i}" aria-pressed="${S.ang===i}">${a}</button>`).join('')}</div><span class="sp"></span>${S.full?'':`<button class="btn" id="fs">מסך מלא</button>`}${cmpK?`<button class="btn" id="cmp" aria-pressed="${S.cmp}">השוואה לבעיטה אחרת</button>`:''}</div>
+ <div class="prow2" style="margin-top:10px"><div class="chips">${ANG.map((a,i)=>`<button class="chip" data-a="${i}" aria-pressed="${S.ang===i}">${a}</button>`).join('')}</div><span class="sp"></span><button class="btn icon" id="zo" aria-label="הקטנה">−</button><button class="btn" id="zr" aria-label="איפוס זום" style="min-width:64px">×${S.z.s.toFixed(1)}</button><button class="btn icon" id="zi" aria-label="הגדלה">+</button>${S.full?'':`<button class="btn" id="fs">מסך מלא</button>`}${cmpK?`<button class="btn" id="cmp" aria-pressed="${S.cmp}">השוואה לבעיטה אחרת</button>`:''}</div>
  ${S.cmp&&cmpK?`<label for="cmpSel">להשוות ל:</label><select id="cmpSel">${others.slice().reverse().map(x=>`<option value="${x.id}" ${x===cmpK?'selected':''}>${x.id} · ${dmy(x.date)} · רגל ${x.foot} · ${x.status==='ready'?esc(FIX[x.fix].t):STT[x.status]}${x===best?' (הכי קרובה ליעד)':''}</option>`).join('')}</select>`:''}
- ${real?'<p class="hint">נקודות השלבים על ציר הזמן הן לדוגמה. בהמשך הן יגיעו מהניתוח.</p>':''}</div></div>
+ <p class="hint">זום: צביטה באצבעות, גלגלת העכבר או לחיצה כפולה על הנקודה. כשמוגדל, גוררים כדי לזוז בתוך הפריים.</p>${real?'<p class="hint">נקודות השלבים על ציר הזמן הן לדוגמה. בהמשך הן יגיעו מהניתוח.</p>':''}</div></div>
  <div class="fb">${side}</div></div>`;
 }
 };
-
+ 
 let tick=null;
 function toast(msg,fn){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span><button>לצפייה</button>`;t.style.display='flex';t.querySelector('button').onclick=()=>{t.style.display='none';fn()};clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',9000)}
-const go=(v,o={})=>{clearInterval(tick);S.playing=false;if(v!=='kick'&&S.full){S.full=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}Object.assign(S,{view:v},o);render();window.scrollTo(0,0)};
-
+const go=(v,o={})=>{clearInterval(tick);S.playing=false;if(v!=='kick'||(o.k&&o.k!==S.k))S.z={s:1,x:0,y:0};if(v!=='kick'&&S.full){S.full=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}Object.assign(S,{view:v},o);render();window.scrollTo(0,0)};
+ 
 function spark(p){
  const el=$('#spark');if(!el)return;
  const pts=p.kicks.filter(k=>k.status==='ready').map(k=>k.m[0]);
@@ -347,7 +348,7 @@ function spark(p){
   ${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===pts.length-1?5:3}" fill="${v>=10&&v<=22?'#fff':'#ff8a96'}"/>`).join('')}</svg>`};
  draw();new ResizeObserver(draw).observe(el);
 }
-
+ 
 function render(){
  const root=$('#root');
  if(S.view==='login'){root.innerHTML=V.login()}else{root.innerHTML=`<div class="shell">${rail()}<main id="app">${V[S.view]()}<p class="note">אבטיפוס · כל השמות, הבעיטות, ההנחיות והמדדים הם נתוני דוגמה.</p></main></div>`}
@@ -380,12 +381,34 @@ function render(){
  }
  if(S.view==='kick')bindKick();
 }
-
+ 
 const exitFull=()=>{S.full=false;const d=document;try{if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);if(r&&r.catch)r.catch(()=>{})}}catch(e){}render()};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&S.full){S.full=false;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.full)exitFull()});
 function bindKick(){
  const root=$('#root'),p=pl(S.p),k=kk(p,S.k),vids=[...root.querySelectorAll('.stage video')],v=vids[0],scr=$('#scr');
+ const stages=[...root.querySelectorAll('.stage')],cl=(a,lo,hi)=>Math.max(lo,Math.min(hi,a));
+ const applyZ=()=>{stages.forEach(st=>{const m=st.querySelector('svg,video');if(!m)return;m.style.transformOrigin='0 0';m.style.transform=`translate(${S.z.x*st.clientWidth}px,${S.z.y*st.clientHeight}px) scale(${S.z.s})`;st.style.cursor=S.z.s>1?'grab':'zoom-in'});const zr=$('#zr');if(zr)zr.textContent='×'+S.z.s.toFixed(1)};
+ const zoomAt=(st,cx,cy,ns)=>{ns=cl(ns,1,5);const W=st.clientWidth,H=st.clientHeight,tx=S.z.x*W,ty=S.z.y*H,r=ns/S.z.s;S.z={s:ns,x:cl((cx-(cx-tx)*r)/W,1-ns,0),y:cl((cy-(cy-ty)*r)/H,1-ns,0)};applyZ()};
+ const mid=st=>[st.clientWidth/2,st.clientHeight/2];
+ stages.forEach(st=>{
+  const pts=new Map();let last=0,lastXY=[0,0],pinch=null;
+  const rel=e=>{const r=st.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  st.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=rel(e);zoomAt(st,x,y,S.z.s*(e.deltaY<0?1.15:1/1.15))},{passive:false});
+  st.addEventListener('pointerdown',e=>{st.setPointerCapture?.(e.pointerId);pts.set(e.pointerId,rel(e));
+   if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:S.z.s}}});
+  st.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId),cur=rel(e);pts.set(e.pointerId,cur);
+   if(pts.size===2&&pinch){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(st,(a[0]+b[0])/2,(a[1]+b[1])/2,pinch.s*d/pinch.d)}
+   else if(pts.size===1&&S.z.s>1){S.z.x=cl(S.z.x+(cur[0]-prev[0])/st.clientWidth,1-S.z.s,0);S.z.y=cl(S.z.y+(cur[1]-prev[1])/st.clientHeight,1-S.z.s,0);applyZ()}});
+  const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+   if(e.type==='pointerup'&&pts.size===0){const xy=rel(e),now=Date.now();if(now-last<320&&Math.hypot(xy[0]-lastXY[0],xy[1]-lastXY[1])<30){S.z.s>1?(S.z={s:1,x:0,y:0},applyZ()):zoomAt(st,xy[0],xy[1],2.5);last=0}else{last=now;lastXY=xy}}};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ });
+ const zi=$('#zi'),zo=$('#zo'),zr=$('#zr');
+ if(zi)zi.onclick=()=>zoomAt(stages[0],...mid(stages[0]),S.z.s*1.4);
+ if(zo)zo.onclick=()=>zoomAt(stages[0],...mid(stages[0]),S.z.s/1.4);
+ if(zr)zr.onclick=()=>{S.z={s:1,x:0,y:0};applyZ()};
+ applyZ();
  const setPh=i=>{S.phase=i;if(v&&v.duration){vids.forEach(x=>x.currentTime=PHT[i]*x.duration)}else render()};
  root.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{clearInterval(tick);S.playing=false;setPh(+b.dataset.ph);if(v)root.querySelectorAll('[data-ph]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.ang=+b.dataset.a;go('kick')});
@@ -417,3 +440,4 @@ render();
 </script>
 </body>
 </html>
+ 

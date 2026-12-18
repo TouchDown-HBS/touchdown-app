@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Touchdown · ניתוח בעיטה</title>
-<meta name="claude:search" content="אפליקציית ניתוח בעיטות לצוות אימון כדורגל, בעברית ומותאמת לאייפד. רשימת שחקנים, דף שחקן עם מגמה, העלאת קליפ, ומסך בעיטה עם נגן וידאו, שלבי בעיטה, השוואה לבעיטה קודמת, מוקד לתיקון והערות מאמן. עיצוב כהה בצבעי אדום ובורדו, בסגנון כלי ניתוח וידאו מקצועי, עם נתוני דוגמה.">
+<meta name="claude:search" content="אפליקציית ניתוח בעיטות לצוות אימון כדורגל, בעברית ומותאמת לאייפד. רשימת שחקנים, דף שחקן עם מגמה, העלאת קליפ, ומסך בעיטה עם נגן וידאו, שלבי בעיטה, השוואה לכל בעיטה אחרת של השחקן, מוקד לתיקון והערות מאמן. עיצוב כהה בצבעי אדום ובורדו, בסגנון כלי ניתוח וידאו מקצועי, עם נתוני דוגמה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700;800&family=Karantina:wght@700&display=swap" rel="stylesheet">
@@ -187,7 +187,7 @@ P[1].kicks.at(-1).nw=true;P[3].kicks.at(-1).nw=true;P[3].kicks.at(-2).nw=true;
 let saved={};try{saved=JSON.parse(localStorage.getItem('td-v2')||'{}')}catch(e){}
 const notes=saved.notes||{},focusK=saved.focus||{};
 const save=()=>{try{localStorage.setItem('td-v2',JSON.stringify({notes,focus:focusK}))}catch(e){}};
-const S={role:null,me:null,view:'login',lr:'staff',p:null,k:null,ang:0,phase:2,playing:false,speed:1,cmp:false,q:'',filter:'all',upFoot:'ימין'};
+const S={cmpId:null,role:null,me:null,view:'login',lr:'staff',p:null,k:null,ang:0,phase:2,playing:false,speed:1,cmp:false,q:'',filter:'all',upFoot:'ימין'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const dmy=d=>{const[,m,dd]=d.split('-');return +dd+'.'+(+m)};
@@ -294,7 +294,9 @@ upload(){
 },
 kick(){
  const p=pl(S.p),k=kk(p,S.k),f=FIX[k.fix],list=p.kicks,ix=list.indexOf(k);
- const best=list.filter(x=>x!==k&&x.status==='ready').sort((a,b)=>Math.abs(a.m[0]-16)-Math.abs(b.m[0]-16))[0];
+ const others=list.filter(x=>x!==k);
+ const best=others.filter(x=>x.status==='ready').sort((a,b)=>Math.abs(a.m[0]-16)-Math.abs(b.m[0]-16))[0]||others[0];
+ const sel=S.cmpId&&S.cmpId!==k.id?kk(p,S.cmpId):null,cmpK=sel||best;
  const real=!!k.vids.length;
  let side;
  if(k.status==='ready'){
@@ -309,13 +311,14 @@ kick(){
  return `<button class="back" data-go="player">→ ${esc(p.name)}</button>
  <div class="top"><div class="grow"><h1>בעיטה ${k.id}</h1><p class="sub">${esc(p.name)} · רגל ${k.foot} · אימון ${dmy(k.date)}</p></div>${st(k.status)}
  <button class="btn icon" data-nav="-1" aria-label="הבעיטה הקודמת" ${ix<=0?'disabled':''}>→</button><button class="btn icon" data-nav="1" aria-label="הבעיטה הבאה" ${ix>=list.length-1?'disabled':''}>←</button></div>
- <div class="kick"><div><div class="stagewrap ${S.cmp&&best?'cmp':''}"><div class="stage" id="stage">${media(k,S.ang,S.phase)}<span class="tag">${real?'הקליפ שהועלה':'ציור לדוגמה'} · ${ANG[S.ang]}</span></div>
- ${S.cmp&&best?`<div class="stage">${media(best,S.ang,S.phase)}<span class="tag">להשוואה: ${best.id} · ${dmy(best.date)}</span></div>`:''}</div>
+ <div class="kick"><div><div class="stagewrap ${S.cmp&&cmpK?'cmp':''}"><div class="stage" id="stage">${media(k,S.ang,S.phase)}<span class="tag">${real?'הקליפ שהועלה':'ציור לדוגמה'} · ${ANG[S.ang]}</span></div>
+ ${S.cmp&&cmpK?`<div class="stage">${media(cmpK,S.ang,S.phase)}<span class="tag">להשוואה: ${cmpK.id} · ${dmy(cmpK.date)}</span></div>`:''}</div>
  <div class="player"><div class="prow2"><button class="btn icon" id="bw" aria-label="פריים אחורה">${I('fwd',20)}</button><button class="btn icon pri" id="pp" aria-label="${S.playing?'עצור':'נגן'}">${I(S.playing?'pause':'play',20)}</button><button class="btn icon" id="fw" aria-label="פריים קדימה">${I('bwd',20)}</button>
  <input class="sp" type="range" id="scr" min="0" max="${real?1000:3}" value="${real?0:S.phase}" aria-label="ציר זמן">
  <select class="speed" id="spd" aria-label="מהירות">${[1,.5,.25].map(s=>`<option value="${s}" ${S.speed===s?'selected':''}>${s===1?'רגיל':'×'+s}</option>`).join('')}</select></div>
  <div class="phases">${PH.map((t,i)=>`<button data-ph="${i}" aria-pressed="${S.phase===i}">${t}</button>`).join('')}</div>
- <div class="prow2" style="margin-top:10px"><div class="chips">${ANG.map((a,i)=>`<button class="chip" data-a="${i}" aria-pressed="${S.ang===i}">${a}</button>`).join('')}</div><span class="sp"></span>${best?`<button class="btn" id="cmp" aria-pressed="${S.cmp}">השוואה לבעיטה קודמת</button>`:''}</div>
+ <div class="prow2" style="margin-top:10px"><div class="chips">${ANG.map((a,i)=>`<button class="chip" data-a="${i}" aria-pressed="${S.ang===i}">${a}</button>`).join('')}</div><span class="sp"></span>${cmpK?`<button class="btn" id="cmp" aria-pressed="${S.cmp}">השוואה לבעיטה אחרת</button>`:''}</div>
+ ${S.cmp&&cmpK?`<label for="cmpSel">להשוות ל:</label><select id="cmpSel">${others.slice().reverse().map(x=>`<option value="${x.id}" ${x===cmpK?'selected':''}>${x.id} · ${dmy(x.date)} · רגל ${x.foot} · ${x.status==='ready'?esc(FIX[x.fix].t):STT[x.status]}${x===best?' (הכי קרובה ליעד)':''}</option>`).join('')}</select>`:''}
  ${real?'<p class="hint">נקודות השלבים על ציר הזמן הן לדוגמה. בהמשך הן יגיעו מהניתוח.</p>':''}</div></div>
  <div class="fb">${side}</div></div>`;
 }
@@ -376,6 +379,7 @@ function bindKick(){
  root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.ang=+b.dataset.a;go('kick')});
  root.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const l=p.kicks,i=l.indexOf(k)+ +b.dataset.nav;if(l[i])go('kick',{k:l[i].id,phase:2})});
  const c=$('#cmp');if(c)c.onclick=()=>{S.cmp=!S.cmp;go('kick')};
+ const cs=$('#cmpSel');if(cs)cs.onchange=()=>{S.cmpId=cs.value;go('kick')};
  const fk=$('#fk');if(fk)fk.onclick=()=>{focusK[k.id]=!focusK[k.id];save();render()};
  const nt=$('#nt');if(nt)nt.oninput=()=>{notes[k.id]=nt.value;save();$('#ns').textContent='נשמר.'};
  $('#spd').onchange=e=>{S.speed=+e.target.value;vids.forEach(x=>x.playbackRate=S.speed);if(S.playing&&!v){clearInterval(tick);play()}};

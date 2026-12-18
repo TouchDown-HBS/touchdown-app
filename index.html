@@ -3,263 +3,396 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אבטיפוס Touchdown</title>
-<meta name="claude:search" content="אבטיפוס לחיץ של כלי למאמני כדורגל לניתוח בעיטות. נכנסים כאיש צוות או כשחקן, בוחרים שחקן, מעלים קליפ של בעיטה, רואים סטטוס ניתוח ומסך תוצאה עם סרטון, מה לתקן ומדדים. מעוצב לאייפד, בעברית, בפס אדום עם כרטיסים לבנים ונתוני דוגמה.">
+<title>Touchdown · ניתוח בעיטה</title>
+<meta name="claude:search" content="אפליקציית ניתוח בעיטות לצוות אימון כדורגל, בעברית ומותאמת לאייפד. רשימת שחקנים, דף שחקן עם מגמה, העלאת קליפ, ומסך בעיטה עם נגן וידאו, שלבי בעיטה, השוואה לבעיטה קודמת, מוקד לתיקון והערות מאמן. עיצוב כהה בצבעי אדום ובורדו, בסגנון כלי ניתוח וידאו מקצועי, עם נתוני דוגמה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700;800&family=Karantina:wght@700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday product mock-up, calm and clear for a coach sitting with one player
-   IDEA the club's own tablet app: a red matchday band over white pitch-side cards
-   PICTURE the kick screen: large clip or drawn pitch scene, with what to fix beside it
-   COLOUR white ground, club red dominant in the band and actions, pitch green support, amber for in analysis
-   TYPE Heebo 800 titles + Heebo text
-   LAYOUT top band; content to 1100px; kick screen two columns on iPad, stacked on phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181a,#eef0f1);--mute:light-dark(#5d6266,#a3a9ad);--card:light-dark(#ffffff,#1b1e21);--line:light-dark(#e3e3e0,#2c3135);--soft:light-dark(#f4f4f1,#202427);--red:#c8102e;--redink:light-dark(#b00d27,#ff6b7f);--green:light-dark(#1d7a3c,#4cc274);--amber:light-dark(#9a5b00,#f0b04a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a professional club tool: calm, dense, confident, built for a coach sitting 1:1 with a player
+   IDEA the club's video-analysis room at night: dark screen, the clip in the middle, club red marking what matters
+   PICTURE the kick stage: the clip (or drawn kick) with phase timeline, frame controls and side-by-side compare
+   COLOUR near-black warm ground, claret surfaces, club red accent, white ink; green ready, amber in analysis
+   TYPE Rubik 700-800 headings, Heebo body, Karantina for big shirt numbers and figures
+   LAYOUT side rail + content on iPad; kick screen stage 60% / feedback 40%; phone: bottom tab bar, everything stacked */
+:root{color-scheme:dark;--bg:#0e0a0b;--panel:#181113;--panel2:#21171a;--line:#34262a;--ink:#f6f1f1;--mute:#b6a7aa;--red:#e1192d;--claret:#6e0f1d;--green:#3ccf7a;--amber:#f2b33d;--grey:#8f8286;--pitch1:#1c4a2f;--pitch2:#143a24}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;color:inherit}
-.bar{background:var(--red);color:#fff;display:flex;align-items:center;gap:16px;padding:12px max(4vw,16px);flex-wrap:wrap}
-.brand{font-weight:800;font-size:22px;letter-spacing:-.01em}
-.brand small{font-weight:400;font-size:14px;opacity:.85;margin-inline-start:10px}
-.who{margin-inline-start:auto;display:flex;gap:10px;align-items:center;font-size:15px}
-.who button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:6px 14px;min-height:40px;cursor:pointer}
-main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 40px}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
-h2{font-size:20px;margin:0 0 10px;font-weight:700}
-.sub{color:var(--mute);margin:0 0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 70%,transparent);outline-offset:2px}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(28px,3.4vw,38px);line-height:1.08;font-weight:800}
+h2{font-size:21px;line-height:1.25;font-weight:700}
+h3{font-size:16px;font-weight:600;color:var(--mute)}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
+.rail{background:var(--panel);border-inline-end:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 20px;font-family:Rubik;font-weight:800;font-size:21px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+.logo small{display:block;font:400 13px Heebo;color:var(--mute)}
+.nav{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;border:0;background:none;color:var(--mute);font-weight:500;text-align:start;width:100%}
+.nav svg{flex:none}
+.nav:hover{background:var(--panel2);color:var(--ink)}
+.nav[aria-current=true]{background:var(--panel2);color:var(--ink);box-shadow:inset -3px 0 0 var(--red)}
+.me{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;font-size:14px;color:var(--mute)}
+.me b{display:block;color:var(--ink);font-size:15px}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%}
+.top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top .grow{flex:1}
+.sub{color:var(--mute);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:500;white-space:nowrap}
+.btn:hover{border-color:#4a373c}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
-.btn:focus-visible,.pc:focus-visible,.kr:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
-.back{background:none;border:0;color:var(--redink);cursor:pointer;padding:6px 0;min-height:44px;font-weight:500}
-.head{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
-.head .grow{flex:1}
-input,select{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px;width:100%}
-label{display:block;font-weight:500;margin:16px 0 6px}
-.seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.login{max-width:440px;margin:6vh auto 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.pc{display:flex;gap:14px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;width:100%}
-.pc:hover,.kr:hover{border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
-.num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
-.pc b{display:block;font-size:17px}
-.pc span{color:var(--mute);font-size:14px}
-.dots{display:flex;gap:4px;margin-top:6px}
-.dot{width:10px;height:10px;border-radius:50%}
-.s-ready{background:var(--green)}.s-analyzing{background:var(--amber)}.s-failed{background:var(--mute)}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap}
-.chip .dot{flex:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:22px}
-.stat{background:var(--soft);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font-size:26px;font-weight:800;line-height:1.1}
-.stat span{color:var(--mute);font-size:14px}
-.sess{margin-bottom:22px}
-.sess h2{font-size:17px;color:var(--mute);font-weight:500}
-.kr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;cursor:pointer}
-.kr svg,.kr video{width:96px;height:56px;border-radius:8px;display:block;object-fit:cover;background:#1d5a33}
-.kr b{display:block}
-.kr span{color:var(--mute);font-size:14px}
-.kick{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
-.stage{background:#0f2a1a;border-radius:18px;overflow:hidden;aspect-ratio:16/9;position:relative}
-.stage svg,.stage video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:#0f2a1a}
-.tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 10px;border-radius:8px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tools .seg{flex:1 1 280px}
-.fix{border-inline-start:6px solid var(--red)}
-.fix .k{color:var(--mute);font-size:14px;margin:14px 0 2px}
-.fix h2{font-size:24px;line-height:1.2}
-.fix p{margin:0}
-.met{margin-top:14px}
-.met .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.btn.pri:hover{background:#c81227}
+.btn.ghost{background:none}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.icon{width:46px;padding:0}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mute);min-height:44px;padding:0;margin-bottom:6px;font-weight:500}
+.back:hover{color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font-size:15px}
+.chip[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:#56404a}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.s-ready{background:var(--green)}.s-analyzing{background:var(--amber)}.s-failed{background:var(--grey)}
+input,select,textarea{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px;width:100%}
+textarea{padding:12px 14px;min-height:92px;resize:vertical}
+label{display:block;font-weight:500;margin:18px 0 8px}
+.num{font-family:Karantina,Rubik,sans-serif;font-weight:700;line-height:.9}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input{flex:1 1 240px;width:auto}
+.plist{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:64px minmax(0,1.2fr) minmax(0,1.5fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;text-align:start;width:100%}
+.prow:hover{border-color:#56404a}
+.prow .num{font-size:46px;color:var(--red);text-align:center}
+.prow b{display:block;font-size:17px}
+.prow span{color:var(--mute);font-size:14px}
+.badge{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber);font-size:13px;font-weight:500;white-space:nowrap}
+.badge.new{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;margin-bottom:20px}
+.ph .num{font-size:96px;color:var(--red)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi .num{font-size:44px;display:block}
+.kpi span{color:var(--mute);font-size:14px}
+.focus{background:linear-gradient(135deg,var(--claret),#3b0a12);border:0;border-radius:18px;padding:20px 22px;margin:14px 0 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.focus p{margin:6px 0 0;color:#f0dadd}
+.spark{height:120px;position:relative}
+.spark svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;justify-content:space-between;color:#e8c9cd;font-size:13px;margin-top:6px}
+.sess{margin-bottom:24px}
+.sess h3{margin-bottom:10px}
+.krow{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;text-align:start}
+.krow:hover{border-color:#56404a}
+.krow .th{width:112px;height:63px;border-radius:10px;overflow:hidden;background:var(--pitch2);position:relative}
+.krow .th svg,.krow .th video{width:100%;height:100%;display:block;object-fit:cover}
+.krow b{display:block}
+.krow span{color:var(--mute);font-size:14px}
+.star{color:var(--amber);font-size:13px;font-weight:500}
+.kick{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+.stagewrap{display:grid;gap:10px}
+.stagewrap.cmp{grid-template-columns:1fr 1fr}
+.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#07150c}
+.stage svg,.stage video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 10px;border-radius:8px}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.prow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prow2 .sp{flex:1}
+input[type=range]{min-height:36px;padding:0;border:0;background:none;accent-color:var(--red)}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.phases button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mute);font-size:14px;padding:0 6px}
+.phases button[aria-pressed=true]{border-color:var(--red);color:var(--ink);background:color-mix(in srgb,var(--red) 14%,transparent)}
+select.speed{width:auto;min-height:44px}
+.fb{display:grid;gap:14px}
+.lead{border-inline-start:5px solid var(--red)}
+.lead h2{font-size:25px;margin:4px 0 12px}
+.lbl{color:var(--mute);font-size:14px;margin:12px 0 2px}
+.lead p{margin:0}
+.met .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.met .row:first-of-type{border-top:0}
 .met .row b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.state{display:flex;gap:14px;align-items:flex-start}
-.spin{flex:none;width:28px;height:28px;border-radius:50%;border:4px solid color-mix(in srgb,var(--amber) 30%,transparent);border-top-color:var(--amber);animation:r 1s linear infinite}
+.bar{grid-column:1/-1;height:6px;border-radius:6px;background:var(--panel2);position:relative}
+.bar i{position:absolute;inset-block:0;border-radius:6px;background:color-mix(in srgb,var(--green) 35%,transparent)}
+.bar u{position:absolute;top:-4px;width:4px;height:14px;border-radius:3px;background:var(--ink);text-decoration:none}
+.hint{color:var(--mute);font-size:13px;margin:8px 0 0}
+.state{display:flex;gap:16px;align-items:flex-start}
+.spin{flex:none;width:30px;height:30px;border-radius:50%;border:4px solid color-mix(in srgb,var(--amber) 25%,transparent);border-top-color:var(--amber);animation:r 1s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-.hint{color:var(--mute);font-size:14px;margin-top:6px}
-.note{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 24px;margin:0}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;display:none;gap:14px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px);z-index:5}
-#toast button{background:var(--red);color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;white-space:nowrap}
-.empty{padding:30px;text-align:center;color:var(--mute)}
-@media(max-width:760px){.kick{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.kr{grid-template-columns:72px minmax(0,1fr)}.kr .chip{grid-column:2}.kr svg,.kr video{width:72px;height:44px}}
+.steps{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;font-size:14px}
+.steps span{padding:4px 10px;border-radius:999px;background:var(--panel2);color:var(--mute)}
+.steps .on{color:var(--amber)}
+.steps .ok{color:var(--green)}
+.upl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.drop{border:2px dashed #4a373c;border-radius:14px;padding:16px;display:grid;gap:4px}
+.drop input{border:0;padding:6px 0;min-height:auto;background:none}
+.prog{height:8px;border-radius:8px;background:var(--panel2);overflow:hidden;margin-top:14px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.login{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.login .art{background:var(--pitch2);position:relative;overflow:hidden}
+.login .art svg{position:absolute;inset:0;width:100%;height:100%}
+.login .art h1{position:absolute;bottom:clamp(20px,5vw,56px);inset-inline-start:clamp(20px,5vw,56px);font-size:clamp(34px,4.6vw,52px);max-width:9em;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.login form{align-self:center;justify-self:center;width:min(420px,100% - 32px);padding:32px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.seg button[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--panel))}
+.note{color:var(--mute);font-size:13px;margin:28px 0 0}
+#toast{position:fixed;bottom:24px;left:24px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px 12px 12px;display:none;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100% - 32px);z-index:9}
+#toast button{background:var(--red);color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 14px;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+@media(max-width:980px){.kick,.upl{grid-template-columns:minmax(0,1fr)}.focus{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .rail{position:fixed;inset:auto 0 0 0;top:auto;height:auto;flex-direction:row;padding:6px 8px;z-index:8;border-inline-end:0;border-top:1px solid var(--line);justify-content:space-around}
+ .logo,.me{display:none}
+ .nav{flex-direction:column;gap:2px;font-size:12px;min-height:54px;padding:4px 8px;width:auto;justify-content:center}
+ .nav[aria-current=true]{box-shadow:inset 0 -3px 0 var(--red)}
+ main{padding-bottom:96px}
+ .prow{grid-template-columns:52px minmax(0,1fr) auto}.prow .issue{display:none}.prow .num{font-size:38px}
+ .ph{grid-template-columns:auto minmax(0,1fr)}.ph .num{font-size:72px}.ph .act{grid-column:1/-1}
+ .login{grid-template-columns:minmax(0,1fr)}.login .art{min-height:240px}
+ #toast{left:16px;bottom:84px}
+}
+@media(max-width:480px){.krow{grid-template-columns:88px minmax(0,1fr)}.krow .th{width:88px;height:50px}.krow .st{grid-column:2}.stagewrap.cmp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="brand">Touchdown<small>ניתוח בעיטה עם המלא</small></div>
-  <div class="who" id="who"></div>
-</header>
-<main id="app"><p>טוען…</p></main>
-<p class="note">אבטיפוס ראשון. כל השחקנים, הבעיטות, ההנחיות והמדדים הם נתוני דוגמה בלבד.</p>
+<div id="root"></div>
 <div id="toast" role="status"></div>
 <script>
 {
 const FIX=[
- {t:'רגל התמיכה רחוקה מהכדור',c:'שים את רגל התמיכה צמוד לכדור, בערך כף יד ממנו, כשהאצבעות מכוונות למטרה.',a:'כמו לעמוד ליד דלת לפני שדוחפים אותה: מי שעומד רחוק לא מעביר כוח.'},
- {t:'הגוף נוטה אחורה ברגע המגע',c:'הבא את הכתפיים מעל הכדור כשאתה בועט, והחזה קצת קדימה.',a:'כמו לסגור מגירה עם הגוף: נשענים לתוכה, לא מתרחקים ממנה.'},
- {t:'הקרסול לא נעול',c:'מתח את כף הרגל למטה ונעל את הקרסול לפני המגע, השרוכים פוגשים את מרכז הכדור.',a:'כמו פטיש: אם הראש רופף, המכה מתפזרת.'},
- {t:'ריצת הגישה ישרה מדי',c:'התחל את הגישה בזווית קלה, שניים־שלושה צעדים מהצד של רגל הבעיטה.',a:'כמו זורק כידון: באים מהצד כדי שיהיה מקום לסיבוב.'}
+ {t:'רגל התמיכה רחוקה מהכדור',c:'נחת עם רגל התמיכה ליד הכדור, בערך כף יד ממנו, והאצבעות מכוונות לשער.',a:'כמו לעמוד צמוד לדלת לפני שדוחפים אותה: מרחוק אין כוח.',m:0},
+ {t:'הגוף נוטה אחורה ברגע המגע',c:'הכתפיים מעל הכדור כשאתה פוגע בו, והחזה קצת קדימה לכיוון השער.',a:'כמו לסגור מגירה עם הגוף: נשענים לתוכה, לא מתרחקים ממנה.',m:1},
+ {t:'הקרסול לא נעול במגע',c:'מתח את כף הרגל למטה ונעל את הקרסול, כך שהשרוכים פוגשים את מרכז הכדור.',a:'כמו פטיש: אם הראש רופף, המכה מתפזרת.',m:2},
+ {t:'ריצת הגישה ישרה מדי',c:'התחל את הגישה בזווית קלה, שניים או שלושה צעדים מהצד של רגל הבעיטה.',a:'כמו זורק כידון: באים מהצד כדי שיהיה מקום לסיבוב.',m:2}
 ];
+const MET=[{n:'מרחק רגל התמיכה מהכדור',u:'ס"מ',lo:10,hi:22,min:0,max:45},{n:'נטיית הגוף במגע',u:'°',lo:-2,hi:8,min:-15,max:15},{n:'מהירות הרגל במגע',u:'קמ"ש',lo:80,hi:100,min:55,max:105}];
 const FAILS=['רגל הבעיטה מוסתרת על ידי רגל התמיכה','השחקן יצא מהפריים לפני המגע','הצילום מטושטש ברגע המגע'];
-const NAMES=[['03','איתי'],['07','נועם'],['08','עידו'],['10','אלון'],['14','רועי'],['21','יונתן']];
 const ANG=['אלכסון אחורי','אלכסון קדמי','VEO'];
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const PH=['גישה','נחיתת רגל תמיכה','מגע','המשך תנועה'];
+const PHT=[.18,.45,.56,.78];
+const PL=[['03','איתי','קשר'],['07','נועם','כנף'],['08','עידו','קשר'],['10','אלון','חלוץ'],['14','רועי','מגן'],['21','יונתן','בלם']];
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 let kc=100;
-const mk=(date,status)=>{const f=Math.floor(rnd()*FIX.length);return{id:'K-0'+(++kc),date,foot:rnd()<.75?'ימין':'שמאל',status,fix:f,reason:FAILS[Math.floor(rnd()*FAILS.length)],m:[Math.round(18+rnd()*22),Math.round(-12+rnd()*16),Math.round(70+rnd()*25)],vids:[]}};
-const P=NAMES.map(([n,name],i)=>({code:'P-'+n,n,name,kicks:[
- ...['2026-12-06'].flatMap(d=>[0,1,2,3].map(j=>mk(d,j===2&&i%2?'failed':'ready'))),
- ...(i<4?['2026-11-29'].flatMap(d=>[0,1,2].map(()=>mk(d,'ready'))):[])
+const mk=(date,status,p)=>{const f=Math.floor(rnd()*FIX.length);const k={id:'K-0'+(++kc),date,foot:rnd()<.75?'ימין':'שמאל',status,fix:f,reason:FAILS[Math.floor(rnd()*FAILS.length)],m:[Math.round(14+rnd()*20-p*4),Math.round(-9+rnd()*14+p*2),Math.round(72+rnd()*18+p*3)],vids:[],nw:false};return k};
+const P=PL.map(([n,name,pos],i)=>({code:'P-'+n,n,name,pos,kicks:[
+ ...[0,1,2].map(()=>mk('2026-11-22','ready',0)),
+ ...[0,1,2].map(()=>mk('2026-11-29','ready',1)),
+ ...[0,1,2,3].map(j=>mk('2026-12-06',j===2&&i%2?'failed':'ready',2))
 ]}));
-const S={role:null,me:null,view:'login',p:null,k:null,ang:0,slow:false,q:'',up:{foot:'ימין',files:[]}};
+P[1].kicks.at(-1).nw=true;P[3].kicks.at(-1).nw=true;P[3].kicks.at(-2).nw=true;
+let saved={};try{saved=JSON.parse(localStorage.getItem('td-v2')||'{}')}catch(e){}
+const notes=saved.notes||{},focusK=saved.focus||{};
+const save=()=>{try{localStorage.setItem('td-v2',JSON.stringify({notes,focus:focusK}))}catch(e){}};
+const S={role:null,me:null,view:'login',lr:'staff',p:null,k:null,ang:0,phase:2,playing:false,speed:1,cmp:false,q:'',filter:'all',upFoot:'ימין'};
 const $=s=>document.querySelector(s);
-const app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const dmy=d=>{const[y,m,dd]=d.split('-');return +dd+'.'+(+m)};
+const dmy=d=>{const[,m,dd]=d.split('-');return +dd+'.'+(+m)};
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-const ST={ready:'מוכן',analyzing:'בניתוח',failed:'לא ניתן לנתח'};
-const chip=s=>`<span class="chip"><i class="dot s-${s}"></i>${ST[s]}</span>`;
-const player=c=>P.find(p=>p.code===c);
-const kick=(p,id)=>p.kicks.find(k=>k.id===id);
+const STT={ready:'מוכן',analyzing:'בניתוח',failed:'לא ניתן לנתח'};
+const st=s=>`<span class="st"><i class="dot s-${s}"></i>${STT[s]}</span>`;
+const pl=c=>P.find(p=>p.code===c);
+const kk=(p,id)=>p.kicks.find(k=>k.id===id);
+const ic={
+ users:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 20a6 6 0 0 0-4-5.6"/>',
+ up:'<path d="M12 16V4m0 0 5 5m-5-5L7 9M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+ me:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0"/>',
+ out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>',
+ play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+ fwd:'<path d="M6 6v12l8-6zM17 6v12"/>',bwd:'<path d="M18 6v12l-8-6zM7 6v12"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/>'};
+const I=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
 
-function scene(ang,id){
- const g='g'+id;
- const flip=ang===1?'translate(640 0) scale(-1 1)':'';
- const zoom=ang===2?'translate(150 90) scale(.6)':'';
- return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f4e"/><stop offset="1" stop-color="#1c6a37"/></linearGradient></defs>
+const POSE=[
+ {h:[250,205],s:[262,135],kk:[228,250],kf:[205,270],sk:[268,250],sf:[262,300],a1:[225,172],a2:[296,165],b:[400,290],br:12},
+ {h:[345,205],s:[352,133],kk:[322,248],kf:[292,252],sk:[360,252],sf:[368,300],a1:[312,176],a2:[396,160],b:[400,290],br:12},
+ {h:[352,205],s:[357,134],kk:[374,250],kf:[389,287],sk:[360,252],sf:[368,300],a1:[318,162],a2:[402,170],b:[402,289],br:12},
+ {h:[362,201],s:[373,131],kk:[405,218],kf:[446,204],sk:[362,250],sf:[366,300],a1:[330,150],a2:[410,176],b:[522,236],br:10}];
+const L=(a,b,c,w)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function scene(ang,ph,id){
+ const p=POSE[ph],g='g'+id;
+ const flip=ang===1?'translate(640 0) scale(-1 1)':'',zoom=ang===2?'translate(150 92) scale(.6)':'';
+ const head=[p.s[0]-4,p.s[1]-30];
+ return `<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+ <linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2215"/><stop offset=".45" stop-color="#1c4a2f"/><stop offset="1" stop-color="#143a24"/></linearGradient>
+ <radialGradient id="${g}l" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
  <rect width="640" height="360" fill="url(#${g})"/>
- ${[0,1,2,3,4,5].map(i=>`<rect x="${i*120-20}" y="0" width="60" height="360" fill="#ffffff" opacity=".05" transform="skewX(-18)"/>`).join('')}
+ ${[0,1,2,3,4,5,6].map(i=>`<rect x="${i*110-40}" y="0" width="55" height="360" fill="#fff" opacity=".035" transform="skewX(-20)"/>`).join('')}
+ <rect width="640" height="360" fill="url(#${g}l)"/>
  <g transform="${flip}"><g transform="${zoom}">
-  <line x1="0" y1="250" x2="640" y2="235" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
-  <g transform="translate(470 120)"><path d="M0 0H140V80" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><line x1="0" y1="0" x2="0" y2="80" stroke="#fff" stroke-width="6"/>
-   ${[1,2,3,4,5,6].map(i=>`<line x1="${i*20}" y1="2" x2="${i*20}" y2="80" stroke="#fff" stroke-opacity=".3"/>`).join('')}
-   ${[1,2,3].map(i=>`<line x1="2" y1="${i*20}" x2="138" y2="${i*20}" stroke="#fff" stroke-opacity=".3"/>`).join('')}</g>
-  <ellipse cx="320" cy="304" rx="70" ry="10" fill="#000" opacity=".22"/>
-  <line x1="300" y1="205" x2="292" y2="300" stroke="#111" stroke-width="20" stroke-linecap="round"/>
-  <path d="M302 205L348 248L376 290" fill="none" stroke="#f1f1f1" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M302 205L348 248" stroke="#111" stroke-width="20" stroke-linecap="round"/>
-  <line x1="298" y1="200" x2="290" y2="128" stroke="#c8102e" stroke-width="38" stroke-linecap="round"/>
-  <line x1="293" y1="135" x2="250" y2="175" stroke="#c68b5a" stroke-width="11" stroke-linecap="round"/>
-  <line x1="295" y1="135" x2="335" y2="160" stroke="#c68b5a" stroke-width="11" stroke-linecap="round"/>
-  <circle cx="286" cy="100" r="17" fill="#c68b5a"/><path d="M270 96a17 17 0 0 1 33-4" fill="#2a1a10"/>
-  <ellipse cx="398" cy="300" rx="14" ry="4" fill="#000" opacity=".25"/>
-  <circle cx="396" cy="287" r="12" fill="#fff"/><path d="M392 283l5-2 4 4-2 5h-5l-2-4z" fill="#222"/>
+ <path d="M-40 252 L700 236" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+ <g transform="translate(470 120)"><path d="M0 80V0H140V80" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+ ${[1,2,3,4,5,6].map(i=>`<line x1="${i*20}" y1="3" x2="${i*20}" y2="80" stroke="#fff" stroke-opacity=".22"/>`).join('')}${[1,2,3].map(i=>`<line x1="3" y1="${i*20}" x2="137" y2="${i*20}" stroke="#fff" stroke-opacity=".22"/>`).join('')}</g>
+ <ellipse cx="${(p.sf[0]+p.kf[0])/2}" cy="303" rx="66" ry="9" fill="#000" opacity=".3"/>
+ ${L(p.h,p.sk,'#cfc6be',19)}${L(p.sk,p.sf,'#cfc6be',17)}${L(p.sf,[p.sf[0]+14,p.sf[1]],'#111',10)}
+ ${L(p.s,p.a1,'#c68b5a',11)}
+ ${L(p.h,p.s,'#e1192d',38)}${L([p.h[0]-2,p.h[1]-6],[p.h[0]+1,p.h[1]+6],'#fff',30)}
+ ${L(p.s,p.a2,'#c68b5a',11)}
+ ${L(p.h,p.kk,'#f4efe9',20)}${L(p.kk,p.kf,'#f4efe9',18)}${L(p.kf,[p.kf[0]+13,p.kf[1]+(ph===3?-6:2)],'#111',10)}
+ <circle cx="${head[0]}" cy="${head[1]}" r="17" fill="#c68b5a"/><path d="M${head[0]-17} ${head[1]-3}a17 17 0 0 1 33-5" fill="#24150d"/>
+ <ellipse cx="${p.b[0]+2}" cy="301" rx="${p.br}" ry="3.5" fill="#000" opacity=".3"/>
+ <circle cx="${p.b[0]}" cy="${p.b[1]}" r="${p.br}" fill="#fff"/><path d="M${p.b[0]-4} ${p.b[1]-4}l5-2 4 4-2 5h-5z" fill="#222"/>
  </g></g></svg>`;
 }
-function media(k,i,thumb){
- const v=k.vids[i]||k.vids[0];
- if(v)return `<video src="${v}" ${thumb?'muted':'controls playsinline'} preload="metadata"></video>`;
- return scene(thumb?0:i,k.id+(thumb?'t':'')+i);
-}
-function who(){
- const w=$('#who');
- if(!S.role){w.innerHTML='';return}
- w.innerHTML=`<span>${S.role==='staff'?'איש צוות אימון':'שחקן · '+esc(player(S.me).name)}</span><button id="out">יציאה</button>`;
- $('#out').onclick=()=>{S.role=null;S.view='login';render()};
-}
-const go=(v,o={})=>{Object.assign(S,{view:v},o);render();window.scrollTo(0,0)};
+const media=(k,i,ph,thumb)=>{const v=k.vids[i]||k.vids[0];if(v)return `<video src="${v}" ${thumb?'muted':'playsinline'} preload="metadata"></video>`;return scene(thumb?0:i,ph,k.id+(thumb?'t':'')+i)};
+const common=p=>{const c={};p.kicks.filter(k=>k.status==='ready').forEach(k=>c[k.fix]=(c[k.fix]||0)+1);const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?+t[0]:null};
+const shown=p=>{const f=Object.keys(focusK).filter(id=>focusK[id]&&kk(p,id));return f.length?FIX[kk(p,f.at(-1)).fix]:(common(p)!==null?FIX[common(p)]:null)};
 
+function rail(){
+ if(S.role!=='staff')return `<aside class="rail"><div class="logo"><i>${I('ball',20)}</i><span>Touchdown<small>ניתוח בעיטה</small></span></div>
+  <button class="nav" data-go="player" aria-current="true">${I('me')}<span>הבעיטות שלי</span></button>
+  <div class="me"><b>${esc(pl(S.me).name)}</b>שחקן · ${pl(S.me).code}</div><button class="nav" data-go="out">${I('out')}<span>יציאה</span></button></aside>`;
+ const cur=S.view==='upload'?'upload':'players';
+ return `<aside class="rail"><div class="logo"><i>${I('ball',20)}</i><span>Touchdown<small>ניתוח בעיטה</small></span></div>
+ <button class="nav" data-go="players" aria-current="${cur==='players'}">${I('users')}<span>שחקנים</span></button>
+ <button class="nav" data-go="upload" aria-current="${cur==='upload'}">${I('up')}<span>העלאת בעיטה</span></button>
+ <div class="me"><b>צוות אימון</b>נוער · מחזור 2009</div><button class="nav" data-go="out">${I('out')}<span>יציאה</span></button></aside>`;
+}
 const V={
 login(){
- const pr=S.loginRole||'staff';
- return `<div class="login panel"><h1>כניסה</h1><p class="sub">באבטיפוס אין צורך בסיסמה אמיתית. בוחרים סוג משתמש ונכנסים.</p>
- <label for="u">שם משתמש</label><input id="u" value="${pr==='staff'?'coach.demo':'player.demo'}">
+ return `<div class="login"><div class="art">${scene(0,2,'lg')}<h1>כל בעיטה, הסבר אחד ברור</h1></div>
+ <form id="lf"><h2 style="font-size:28px">כניסה</h2><p class="sub">באבטיפוס אין צורך בסיסמה אמיתית.</p>
+ <label>נכנס בתור</label><div class="seg">${[['staff','צוות אימון'],['player','שחקן']].map(([r,t])=>`<button type="button" data-r="${r}" aria-pressed="${S.lr===r}">${t}</button>`).join('')}</div>
+ ${S.lr==='player'?`<label for="lp">שחקן</label><select id="lp">${P.map(p=>`<option value="${p.code}">${p.n} · ${esc(p.name)}</option>`).join('')}</select>`:''}
+ <label for="u">שם משתמש</label><input id="u" value="${S.lr==='staff'?'coach.demo':'player.demo'}" autocomplete="off">
  <label for="pw">סיסמה</label><input id="pw" type="password" value="demo1234">
- <label>נכנס בתור</label><div class="seg" id="lr"><button data-r="staff" aria-pressed="${pr==='staff'}">איש צוות אימון</button><button data-r="player" aria-pressed="${pr==='player'}">שחקן</button></div>
- ${pr==='player'?`<label for="lp">איזה שחקן</label><select id="lp">${P.map(p=>`<option value="${p.code}">${p.n} · ${esc(p.name)}</option>`).join('')}</select>`:''}
- <div style="margin-top:22px"><button class="btn pri" id="in" style="width:100%">כניסה</button></div></div>`;
+ <button class="btn pri" style="width:100%;margin-top:24px">כניסה</button>
+ <p class="note">אבטיפוס · כל השמות, הבעיטות והמדדים הם נתוני דוגמה.</p></form></div>`;
 },
 players(){
  const q=S.q.trim();
- const list=P.filter(p=>!q||p.name.includes(q)||p.n.includes(q));
- return `<div class="head"><div class="grow"><h1>השחקנים</h1><p class="sub" style="margin:0">בוחרים שחקן כדי לראות את הבעיטות שלו, או מעלים בעיטה חדשה.</p></div>
- <button class="btn pri" id="toUp">העלאת בעיטה</button></div>
- <input id="q" placeholder="חיפוש לפי שם או מספר" value="${esc(S.q)}" style="margin-bottom:16px" aria-label="חיפוש שחקן">
- <div class="grid">${list.map(p=>{const last=p.kicks.map(k=>k.date).sort().pop();return `<button class="pc" data-p="${p.code}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>אימון אחרון שצולם: ${dmy(last)}</span><span class="dots">${p.kicks.slice(-6).map(k=>`<i class="dot s-${k.status}"></i>`).join('')}</span></span></button>`}).join('')||'<div class="empty">לא נמצא שחקן</div>'}</div>`;
-},
-upload(){
- const u=S.up;
- return `<button class="back" id="bk">→ חזרה</button><h1>העלאת בעיטה</h1><p class="sub">קליפ אחד לכל בעיטה. אפשר להוסיף קליפ לכל זווית צילום.</p>
- <form class="panel" id="uf" style="max-width:620px">
- <label for="up">שחקן</label><select id="up">${P.map(p=>`<option value="${p.code}" ${p.code===(u.p||S.p)?'selected':''}>${p.n} · ${esc(p.name)}</option>`).join('')}</select>
- <label>רגל</label><div class="seg" id="uft">${['ימין','שמאל'].map(f=>`<button type="button" data-f="${f}" aria-pressed="${u.foot===f}">${f}</button>`).join('')}</div>
- ${ANG.map((a,i)=>`<label for="f${i}">קליפ: ${a}${i?' (רשות)':''}</label><input id="f${i}" type="file" accept="video/*" style="padding-top:10px">`).join('')}
- <p class="hint">אם לא בוחרים קליפ, האבטיפוס יציג ציור לדוגמה במקום סרטון.</p>
- <div style="margin-top:20px"><button class="btn pri" type="submit">שלח לניתוח</button></div></form>`;
+ const list=P.filter(p=>(!q||p.name.includes(q)||p.n.includes(q))&&(S.filter==='all'||(S.filter==='new'?p.kicks.some(k=>k.nw||k.status==='analyzing'):p.kicks.slice(-4).some(k=>k.status==='failed'))));
+ return `<div class="top"><div class="grow"><h1>השחקנים</h1><p class="sub">בוחרים שחקן לפני הישיבה איתו, או מעלים בעיטה חדשה.</p></div><button class="btn pri" data-go="upload">${I('up',20)}העלאת בעיטה</button></div>
+ <div class="tools"><input id="q" placeholder="חיפוש לפי שם או מספר" value="${esc(S.q)}" aria-label="חיפוש">
+ <div class="chips">${[['all','כולם'],['new','ניתוחים חדשים'],['att','בעיטה שלא נותחה']].map(([f,t])=>`<button class="chip" data-f="${f}" aria-pressed="${S.filter===f}">${t}</button>`).join('')}</div></div>
+ <div class="plist">${list.map(p=>{const last=p.kicks.map(k=>k.date).sort().at(-1),c=common(p),nn=p.kicks.filter(k=>k.nw).length,an=p.kicks.filter(k=>k.status==='analyzing').length;
+  return `<button class="prow" data-p="${p.code}"><span class="num">${p.n}</span><span><b>${esc(p.name)}</b><span>${p.pos} · אימון אחרון ${dmy(last)}</span></span>
+  <span class="issue"><span>מוקד חוזר</span><b style="font-size:15px;font-weight:500">${c!==null?esc(FIX[c].t):'עוד אין'}</b></span>
+  <span>${an?`<span class="badge">${an} בניתוח</span>`:nn?`<span class="badge new">${nn} חדשים</span>`:''}</span></button>`}).join('')||'<div class="empty">לא נמצא שחקן</div>'}</div>`;
 },
 player(){
- const p=player(S.p);
- const dates=[...new Set(p.kicks.map(k=>k.date))].sort().reverse();
- const ready=p.kicks.filter(k=>k.status==='ready');
- const cnt={};ready.forEach(k=>cnt[k.fix]=(cnt[k.fix]||0)+1);
- const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
- return `${S.role==='staff'?'<button class="back" id="bk">→ כל השחקנים</button>':''}
- <div class="head"><span class="num" style="width:64px;height:64px;font-size:24px">${p.n}</span><div class="grow"><h1>${esc(p.name)}</h1><p class="sub" style="margin:0">${p.code}</p></div>
- ${S.role==='staff'?'<button class="btn pri" id="toUp">העלאת בעיטה</button>':''}</div>
- <div class="stats"><div class="stat"><b>${p.kicks.length}</b><span>בעיטות שצולמו</span></div><div class="stat"><b>${ready.length}</b><span>נותחו</span></div><div class="stat" style="grid-column:span 2"><b style="font-size:19px;line-height:1.3">${top?esc(FIX[top[0]].t):'אין עדיין'}</b><span>הנקודה שחוזרת הכי הרבה</span></div></div>
- ${dates.map(d=>`<section class="sess"><h2>אימון ${dmy(d)}</h2>${p.kicks.filter(k=>k.date===d).slice().reverse().map(k=>`<button class="kr" data-k="${k.id}">${media(k,0,true)}<span><b>${k.id} · רגל ${k.foot}</b><span>${k.status==='ready'?esc(FIX[k.fix].t):k.status==='failed'?esc(k.reason):'הניתוח עוד לא הסתיים'}</span></span>${chip(k.status)}</button>`).join('')}</section>`).join('')}`;
+ const p=pl(S.p),dates=[...new Set(p.kicks.map(k=>k.date))].sort().reverse(),ready=p.kicks.filter(k=>k.status==='ready'),f=shown(p);
+ return `${S.role==='staff'?`<button class="back" data-go="players">→ כל השחקנים</button>`:''}
+ <div class="ph"><span class="num">${p.n}</span><div><h1>${esc(p.name)}</h1><p class="sub">${p.pos} · ${p.code}</p></div>${S.role==='staff'?`<button class="btn pri act" data-go="upload">${I('up',20)}העלאת בעיטה</button>`:''}</div>
+ <div class="grid3"><div class="kpi"><span class="num">${p.kicks.length}</span><span>בעיטות שצולמו</span></div><div class="kpi"><span class="num">${ready.length}</span><span>נותחו</span></div><div class="kpi"><span class="num">${dates.length}</span><span>אימונים</span></div></div>
+ <div class="focus"><div><h3 style="color:#f0c4ca">${S.role==='staff'?'המוקד לאימון הבא':'הדבר הכי חשוב לעבוד עליו'}</h3><h2 style="margin-top:6px">${f?esc(f.t):'עוד אין ניתוחים'}</h2>${f?`<p>${esc(f.c)}</p>`:''}</div>
+ <div><h3 style="color:#f0c4ca">${esc(MET[0].n)} לאורך הזמן</h3><div class="spark" id="spark"></div><div class="legend"><span>${dmy(ready[0]?.date||today())}</span><span>הפס הבהיר: טווח יעד לדוגמה</span><span>${dmy(ready.at(-1)?.date||today())}</span></div></div></div>
+ ${dates.map(d=>`<section class="sess"><h3>אימון ${dmy(d)}</h3>${p.kicks.filter(k=>k.date===d).slice().reverse().map(k=>`<button class="krow" data-k="${k.id}"><span class="th">${media(k,0,2,true)}</span><span><b>${k.id} · רגל ${k.foot}${k.nw?' <span class="badge new">חדש</span>':''}</b><span>${k.status==='ready'?esc(FIX[k.fix].t):k.status==='failed'?esc(k.reason):'הניתוח עוד לא הסתיים'}</span>${focusK[k.id]?'<span class="star"> · מוקד לאימון הבא</span>':''}</span>${st(k.status)}</button>`).join('')}</section>`).join('')}`;
+},
+upload(){
+ return `<button class="back" data-go="players">→ שחקנים</button><div class="top"><div class="grow"><h1>העלאת בעיטה</h1><p class="sub">קליפ קצר של בעיטה אחת. אפשר להוסיף קליפ לכל זווית צילום.</p></div></div>
+ <form id="uf" class="upl"><div class="card"><h2>1. מי בעט</h2>
+ <label for="up">שחקן</label><select id="up">${P.map(p=>`<option value="${p.code}" ${p.code===S.p?'selected':''}>${p.n} · ${esc(p.name)}</option>`).join('')}</select>
+ <label>רגל</label><div class="seg">${['ימין','שמאל'].map(f=>`<button type="button" data-ft="${f}" aria-pressed="${S.upFoot===f}">${f}</button>`).join('')}</div>
+ <label for="ud">תאריך האימון</label><input id="ud" type="date" value="${today()}"></div>
+ <div class="card"><h2>2. הקליפים</h2>${ANG.map((a,i)=>`<label for="f${i}">${a}${i?' (רשות)':''}</label><div class="drop"><input id="f${i}" type="file" accept="video/*"></div>`).join('')}
+ <p class="hint">בלי קליפ, האבטיפוס יציג ציור של הבעיטה. הקליפ נשאר בדפדפן שלך בלבד ונמחק ברענון.</p>
+ <button class="btn pri" style="width:100%;margin-top:18px" id="send">שלח לניתוח</button><div class="prog" id="prog"><i></i></div></div></form>`;
 },
 kick(){
- const p=player(S.p),k=kick(p,S.k),f=FIX[k.fix];
+ const p=pl(S.p),k=kk(p,S.k),f=FIX[k.fix],list=p.kicks,ix=list.indexOf(k);
+ const best=list.filter(x=>x!==k&&x.status==='ready').sort((a,b)=>Math.abs(a.m[0]-16)-Math.abs(b.m[0]-16))[0];
+ const real=!!k.vids.length;
  let side;
- if(k.status==='ready')side=`<div class="panel fix"><p class="k" style="margin-top:0">מה לתקן</p><h2>${esc(f.t)}</h2><p class="k">הנחיה</p><p>${esc(f.c)}</p><p class="k">דימוי</p><p>${esc(f.a)}</p></div>
-  <div class="panel met"><p class="k" style="margin:0 0 6px;color:var(--mute);font-size:14px">מדדים (לדוגמה, ייקבעו עם צוות מוצר)</p>
-  <div class="row"><span>מרחק רגל התמיכה מהכדור</span><b>${k.m[0]} ס"מ</b></div><div class="row"><span>נטיית הגוף ברגע המגע</span><b>${k.m[1]}°</b></div><div class="row"><span>מהירות הרגל</span><b>${k.m[2]} קמ"ש</b></div></div>`;
- else if(k.status==='analyzing')side=`<div class="panel state"><i class="spin"></i><div><h2>הבעיטה בניתוח</h2><p style="margin:0">כשהניתוח יסתיים תופיע התראה, והתוצאה תוצג כאן. בינתיים אפשר לצפות בסרטון.</p></div></div>`;
- else side=`<div class="panel"><h2>לא ניתן לנתח את הבעיטה</h2><p style="margin:0 0 8px">${esc(k.reason)}.</p><p class="hint" style="margin:0">הסרטון עדיין זמין לצפייה. אפשר לצלם שוב מזווית אחרת.</p></div>`;
- return `<button class="back" id="bk">→ ${esc(p.name)}</button>
- <div class="head"><div class="grow"><h1>בעיטה ${k.id}</h1><p class="sub" style="margin:0">${esc(p.name)} · רגל ${k.foot} · אימון ${dmy(k.date)}</p></div>${chip(k.status)}</div>
- <div class="kick"><div><div class="stage" id="stage">${media(k,S.ang)}<span class="tag">${k.vids.length?'הסרטון שהועלה':'ציור לדוגמה'} · ${ANG[S.ang]}</span></div>
- <div class="tools"><div class="seg" id="ang">${ANG.map((a,i)=>`<button data-a="${i}" aria-pressed="${S.ang===i}">${a}</button>`).join('')}</div>
- <button class="btn" id="slow" aria-pressed="${S.slow}">${S.slow?'מהירות רגילה':'האטה'}</button></div></div>
- <div style="display:grid;gap:14px">${side}</div></div>`;
+ if(k.status==='ready'){
+  side=`<div class="card lead"><h3>המוקד בבעיטה הזו</h3><h2>${esc(f.t)}</h2><p class="lbl">מה לעשות</p><p>${esc(f.c)}</p><p class="lbl">דימוי</p><p>${esc(f.a)}</p>
+  ${S.role==='staff'?`<button class="btn ${focusK[k.id]?'':'ghost'}" id="fk" aria-pressed="${!!focusK[k.id]}" style="margin-top:16px;width:100%">${focusK[k.id]?'נקבע כמוקד לאימון הבא':'קבע כמוקד לאימון הבא'}</button>`:''}</div>
+  <div class="card met"><h3 style="margin-bottom:6px">מדדים</h3>${MET.map((m,i)=>{const v=k.m[i],pc=x=>Math.max(0,Math.min(100,(x-m.min)/(m.max-m.min)*100));return `<div class="row"><span>${m.n}</span><b>${v} ${m.u}</b><div class="bar"><i style="right:${pc(m.lo)}%;width:${pc(m.hi)-pc(m.lo)}%"></i><u style="right:calc(${pc(v)}% - 2px)"></u></div></div>`}).join('')}
+  <p class="hint">מדדים וטווחי יעד לדוגמה. ייקבעו עם צוות מוצר והמאמן.</p></div>`;
+ }else if(k.status==='analyzing')side=`<div class="card"><div class="state"><i class="spin"></i><div><h2>הבעיטה בניתוח</h2><p class="sub">כשהניתוח יסתיים תופיע התראה. בינתיים אפשר לצפות בקליפ.</p></div></div><div class="steps"><span class="ok">הועלה ✓</span><span class="on">בניתוח</span><span>תוצאה</span></div></div>`;
+ else side=`<div class="card"><h2>לא ניתן לנתח את הבעיטה</h2><p class="sub">${esc(k.reason)}.</p><p class="hint">הקליפ עדיין זמין לצפייה. בפעם הבאה כדאי לצלם מזווית שבה רואים את שתי הרגליים.</p></div>`;
+ const note=notes[k.id]||'';
+ side+=S.role==='staff'?`<div class="card"><label for="nt" style="margin-top:0">הערות המאמן</label><textarea id="nt" placeholder="מה סיכמתם עם השחקן?">${esc(note)}</textarea><p class="hint" id="ns">נשמר אוטומטית בדפדפן הזה.</p></div>`:(note?`<div class="card"><h3>הערה מהמאמן</h3><p style="margin:6px 0 0">${esc(note)}</p></div>`:'');
+ return `<button class="back" data-go="player">→ ${esc(p.name)}</button>
+ <div class="top"><div class="grow"><h1>בעיטה ${k.id}</h1><p class="sub">${esc(p.name)} · רגל ${k.foot} · אימון ${dmy(k.date)}</p></div>${st(k.status)}
+ <button class="btn icon" data-nav="-1" aria-label="הבעיטה הקודמת" ${ix<=0?'disabled':''}>→</button><button class="btn icon" data-nav="1" aria-label="הבעיטה הבאה" ${ix>=list.length-1?'disabled':''}>←</button></div>
+ <div class="kick"><div><div class="stagewrap ${S.cmp&&best?'cmp':''}"><div class="stage" id="stage">${media(k,S.ang,S.phase)}<span class="tag">${real?'הקליפ שהועלה':'ציור לדוגמה'} · ${ANG[S.ang]}</span></div>
+ ${S.cmp&&best?`<div class="stage">${media(best,S.ang,S.phase)}<span class="tag">להשוואה: ${best.id} · ${dmy(best.date)}</span></div>`:''}</div>
+ <div class="player"><div class="prow2"><button class="btn icon" id="bw" aria-label="פריים אחורה">${I('fwd',20)}</button><button class="btn icon pri" id="pp" aria-label="${S.playing?'עצור':'נגן'}">${I(S.playing?'pause':'play',20)}</button><button class="btn icon" id="fw" aria-label="פריים קדימה">${I('bwd',20)}</button>
+ <input class="sp" type="range" id="scr" min="0" max="${real?1000:3}" value="${real?0:S.phase}" aria-label="ציר זמן">
+ <select class="speed" id="spd" aria-label="מהירות">${[1,.5,.25].map(s=>`<option value="${s}" ${S.speed===s?'selected':''}>${s===1?'רגיל':'×'+s}</option>`).join('')}</select></div>
+ <div class="phases">${PH.map((t,i)=>`<button data-ph="${i}" aria-pressed="${S.phase===i}">${t}</button>`).join('')}</div>
+ <div class="prow2" style="margin-top:10px"><div class="chips">${ANG.map((a,i)=>`<button class="chip" data-a="${i}" aria-pressed="${S.ang===i}">${a}</button>`).join('')}</div><span class="sp"></span>${best?`<button class="btn" id="cmp" aria-pressed="${S.cmp}">השוואה לבעיטה קודמת</button>`:''}</div>
+ ${real?'<p class="hint">נקודות השלבים על ציר הזמן הן לדוגמה. בהמשך הן יגיעו מהניתוח.</p>':''}</div></div>
+ <div class="fb">${side}</div></div>`;
 }
 };
 
-function toast(msg,fn){
- const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span><button>לצפייה</button>`;t.style.display='flex';
- t.querySelector('button').onclick=()=>{t.style.display='none';fn()};
- clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',9000);
+let tick=null;
+function toast(msg,fn){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span><button>לצפייה</button>`;t.style.display='flex';t.querySelector('button').onclick=()=>{t.style.display='none';fn()};clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',9000)}
+const go=(v,o={})=>{clearInterval(tick);S.playing=false;Object.assign(S,{view:v},o);render();window.scrollTo(0,0)};
+
+function spark(p){
+ const el=$('#spark');if(!el)return;
+ const pts=p.kicks.filter(k=>k.status==='ready').map(k=>k.m[0]);
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W||pts.length<2){el.innerHTML='';return}
+  const lo=0,hi=45,y=v=>H-6-(v-lo)/(hi-lo)*(H-12),x=i=>W-8-i*(W-16)/(pts.length-1);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><rect x="0" y="${y(22)}" width="${W}" height="${y(10)-y(22)}" fill="#fff" opacity=".12" rx="6"/>
+  <polyline points="${pts.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  ${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===pts.length-1?5:3}" fill="${v>=10&&v<=22?'#fff':'#ff8a96'}"/>`).join('')}</svg>`};
+ draw();new ResizeObserver(draw).observe(el);
 }
 
 function render(){
- who();
- app.innerHTML=V[S.view]();
- const on=(s,e,f)=>{const el=$(s);if(el)el[e]=f};
- on('#bk','onclick',()=>{if(S.view==='kick')go('player');else go(S.role==='staff'?'players':'player')});
- on('#toUp','onclick',()=>{S.up={foot:'ימין',p:S.view==='player'?S.p:null};go('upload')});
+ const root=$('#root');
+ if(S.view==='login'){root.innerHTML=V.login()}else{root.innerHTML=`<div class="shell">${rail()}<main id="app">${V[S.view]()}<p class="note">אבטיפוס · כל השמות, הבעיטות, ההנחיות והמדדים הם נתוני דוגמה.</p></main></div>`}
+ root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='out'){S.role=null;go('login')}else if(g==='player')go('player',{p:S.role==='player'?S.me:S.p});else go(g)});
  if(S.view==='login'){
-  app.querySelectorAll('#lr button').forEach(b=>b.onclick=()=>{S.loginRole=b.dataset.r;render()});
-  on('#in','onclick',()=>{S.role=S.loginRole||'staff';if(S.role==='player'){S.me=$('#lp').value;go('player',{p:S.me})}else go('players')});
+  root.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.lr=b.dataset.r;render()});
+  $('#lf').onsubmit=e=>{e.preventDefault();S.role=S.lr;if(S.role==='player'){S.me=$('#lp').value;go('player',{p:S.me})}else go('players')};
  }
  if(S.view==='players'){
-  const q=$('#q');q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)};
-  app.querySelectorAll('.pc').forEach(b=>b.onclick=()=>go('player',{p:b.dataset.p}));
+  const q=$('#q');q.oninput=()=>{S.q=q.value;const c=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(c,c)};
+  root.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;render()});
+  root.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go('player',{p:b.dataset.p}));
  }
- if(S.view==='player')app.querySelectorAll('.kr').forEach(b=>b.onclick=()=>go('kick',{k:b.dataset.k,ang:0,slow:false}));
+ if(S.view==='player'){
+  root.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=kk(pl(S.p),b.dataset.k);if(k)k.nw=false;go('kick',{k:b.dataset.k,phase:2,ang:0,cmp:false})});
+  spark(pl(S.p));
+ }
  if(S.view==='upload'){
-  app.querySelectorAll('#uft button').forEach(b=>b.onclick=()=>{S.up.foot=b.dataset.f;S.up.p=$('#up').value;app.querySelectorAll('#uft button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  root.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{S.upFoot=b.dataset.ft;root.querySelectorAll('[data-ft]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $('#uf').onsubmit=e=>{
-   e.preventDefault();
-   const p=player($('#up').value);
+   e.preventDefault();const btn=$('#send');if(btn.disabled)return;btn.disabled=true;btn.textContent='מעלה…';
+   const pr=$('#prog'),bar=pr.querySelector('i');pr.style.display='block';
+   const p=pl($('#up').value),date=$('#ud').value||today();
    const vids=[0,1,2].map(i=>$('#f'+i).files[0]).filter(Boolean).map(f=>URL.createObjectURL(f));
-   const k={id:'K-0'+(++kc),date:today(),foot:S.up.foot,status:'analyzing',fix:Math.floor(rnd()*FIX.length),reason:FAILS[0],m:[Math.round(18+rnd()*22),Math.round(-12+rnd()*16),Math.round(70+rnd()*25)],vids};
-   p.kicks.push(k);
-   go('player',{p:p.code});
-   setTimeout(()=>{k.status='ready';if(S.view==='player'||S.view==='kick')render();toast(`הניתוח של בעיטה ${k.id} (${p.name}) מוכן`,()=>go('kick',{p:p.code,k:k.id,ang:0,slow:false}))},8000);
+   let w=0;const h=setInterval(()=>{w+=12;bar.style.width=Math.min(w,100)+'%';if(w>=100){clearInterval(h);
+    const k=mk(date,'analyzing',2);k.foot=S.upFoot;k.vids=vids;p.kicks.push(k);
+    go('player',{p:p.code});
+    setTimeout(()=>{k.status='ready';k.nw=true;if(S.view==='player'||(S.view==='kick'&&S.k===k.id))render();toast(`הניתוח של ${p.name} (${k.id}) מוכן`,()=>{k.nw=false;go('kick',{p:p.code,k:k.id,phase:2,ang:0,cmp:false})})},8000)}},120);
   };
  }
- if(S.view==='kick'){
-  app.querySelectorAll('#ang button').forEach(b=>b.onclick=()=>{S.ang=+b.dataset.a;render()});
-  on('#slow','onclick',()=>{S.slow=!S.slow;render()});
-  const v=$('#stage video');if(v)v.playbackRate=S.slow?.25:1;
+ if(S.view==='kick')bindKick();
+}
+
+function bindKick(){
+ const root=$('#root'),p=pl(S.p),k=kk(p,S.k),vids=[...root.querySelectorAll('.stage video')],v=vids[0],scr=$('#scr');
+ const setPh=i=>{S.phase=i;if(v&&v.duration){vids.forEach(x=>x.currentTime=PHT[i]*x.duration)}else render()};
+ root.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{clearInterval(tick);S.playing=false;setPh(+b.dataset.ph);if(v)root.querySelectorAll('[data-ph]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.ang=+b.dataset.a;go('kick')});
+ root.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const l=p.kicks,i=l.indexOf(k)+ +b.dataset.nav;if(l[i])go('kick',{k:l[i].id,phase:2})});
+ const c=$('#cmp');if(c)c.onclick=()=>{S.cmp=!S.cmp;go('kick')};
+ const fk=$('#fk');if(fk)fk.onclick=()=>{focusK[k.id]=!focusK[k.id];save();render()};
+ const nt=$('#nt');if(nt)nt.oninput=()=>{notes[k.id]=nt.value;save();$('#ns').textContent='נשמר.'};
+ $('#spd').onchange=e=>{S.speed=+e.target.value;vids.forEach(x=>x.playbackRate=S.speed);if(S.playing&&!v){clearInterval(tick);play()}};
+ const play=()=>{tick=setInterval(()=>{S.phase=(S.phase+1)%4;render()},800/S.speed)};
+ if(v){
+  vids.forEach(x=>{x.playbackRate=S.speed;x.addEventListener('loadedmetadata',()=>{x.currentTime=PHT[S.phase]*x.duration},{once:true})});
+  v.ontimeupdate=()=>{if(!v.duration)return;scr.value=Math.round(v.currentTime/v.duration*1000);const f=v.currentTime/v.duration,i=PHT.reduce((a,t,j)=>f>=t-.06?j:a,0);root.querySelectorAll('[data-ph]').forEach((x,j)=>x.setAttribute('aria-pressed',j===i))};
+  v.onended=()=>{S.playing=false;$('#pp').innerHTML=I('play',20)};
+  scr.oninput=()=>{if(v.duration)vids.forEach(x=>x.currentTime=scr.value/1000*x.duration)};
+  $('#pp').onclick=()=>{S.playing=!S.playing;vids.forEach(x=>S.playing?x.play().catch(()=>{}):x.pause());$('#pp').innerHTML=I(S.playing?'pause':'play',20)};
+  $('#fw').onclick=()=>{vids.forEach(x=>{x.pause();x.currentTime=Math.min(x.duration||0,x.currentTime+1/30)});S.playing=false;$('#pp').innerHTML=I('play',20)};
+  $('#bw').onclick=()=>{vids.forEach(x=>{x.pause();x.currentTime=Math.max(0,x.currentTime-1/30)});S.playing=false;$('#pp').innerHTML=I('play',20)};
+ }else{
+  scr.oninput=()=>{S.phase=+scr.value;render()};
+  $('#pp').onclick=()=>{S.playing=!S.playing;clearInterval(tick);if(S.playing)play();render()};
+  $('#fw').onclick=()=>{clearInterval(tick);S.playing=false;S.phase=Math.min(3,S.phase+1);render()};
+  $('#bw').onclick=()=>{clearInterval(tick);S.playing=false;S.phase=Math.max(0,S.phase-1);render()};
  }
 }
 render();
